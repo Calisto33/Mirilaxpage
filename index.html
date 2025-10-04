@@ -1,0 +1,1081 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Mirilax Instructional Technologies - Enhanced Catalogue</title>
+  <meta name="description" content="Mirilax — interactive classroom hardware & software, installations and catalog." />
+  <style>
+    :root{
+      --bg:#f6f8fb;
+      --card:#ffffff;
+      --muted:#6b7280;
+      --accent:#2563eb;
+      --accent-2:#7c3aed;
+      --glass: rgba(15,23,42,0.04);
+      --radius:12px;
+      --max-width:1200px;
+      --shadow: 0 8px 30px rgba(20,25,40,0.06);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background: var(--bg);
+      color:#0b1220;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.45;
+    }
+
+    header{
+      position:fixed; inset:0 0 auto 0; z-index:90;
+      background: rgba(255,255,255,0.9);
+      border-bottom:1px solid rgba(15,23,42,0.06);
+      backdrop-filter: blur(6px);
+    }
+    .nav-inner{
+      max-width:var(--max-width); margin:0 auto; padding:14px 18px;
+      display:flex; align-items:center; justify-content:space-between; gap:12px;
+    }
+    .brand{ display:flex; gap:12px; align-items:center }
+    .logo-img{
+      width:44px;
+      height:44px;
+      border-radius:10px;
+      object-fit:contain;
+      background:white;
+      padding:4px;
+      box-shadow: 0 8px 26px rgba(37,99,235,0.12);
+    }
+    .logo{
+      width:44px;height:44px;border-radius:10px;
+      background: linear-gradient(135deg,var(--accent-2),var(--accent));
+      color:white; display:flex; align-items:center; justify-content:center; font-weight:800;
+      box-shadow: 0 8px 26px rgba(37,99,235,0.12);
+      font-family: Inter, sans-serif;
+    }
+    .brand h1{ font-size:16px; margin:0; letter-spacing:0.1px }
+    .brand p{ margin:0; font-size:12px; color:var(--muted) }
+    .nav-actions{ display:flex; gap:10px; align-items:center }
+    .btn{
+      background:var(--accent); color:white; padding:9px 14px; border-radius:999px; border:0; cursor:pointer; font-weight:600;
+      box-shadow: 0 6px 18px rgba(37,99,235,0.12);
+    }
+    .ghost{ background:transparent; color:var(--muted); border:1px solid rgba(15,23,42,0.06); padding:8px 12px; border-radius:10px; cursor:pointer }
+    .badge{ display:inline-flex; align-items:center; justify-content:center; width:20px; height:20px; border-radius:50%; background:var(--accent); color:white; font-size:11px; font-weight:700; margin-left:6px }
+
+    main{ margin-top:78px; padding:18px; max-width:var(--max-width); margin-left:auto; margin-right:auto; }
+
+    .hero{
+      position:relative; height:86vh; min-height:520px; border-radius:16px; overflow:hidden; box-shadow:var(--shadow);
+      background: linear-gradient(180deg, white, #f2f6fb);
+    }
+    .hero video{
+      position:absolute; inset:0; width:100%; height:100%; object-fit:cover; filter: contrast(1.02) saturate(1.05);
+      transform-origin:center center;
+    }
+    .hero .overlay{
+      position:absolute; inset:0; background: linear-gradient(180deg, rgba(255,255,255,0.0), rgba(240,246,255,0.85));
+      pointer-events:none;
+    }
+    .decor-left, .decor-right{
+      position:absolute; border-radius:18px; filter: blur(40px); opacity:0.9; pointer-events:none;
+    }
+    .decor-left{ left:6%; top:14%; width:340px; height:260px; background: linear-gradient(135deg, rgba(124,58,237,0.18), rgba(37,99,235,0.08)); }
+    .decor-right{ right:6%; top:22%; width:420px; height:340px; background: linear-gradient(135deg, rgba(16,185,129,0.12), rgba(34,211,238,0.06)); }
+
+    .hero-content{ position:relative; z-index:3; height:100%; display:flex; align-items:center; padding:38px; gap:28px; }
+    .hero-left{ max-width:720px; padding:22px; border-radius:12px; box-shadow: 0 10px 30px rgba(11,18,32,0.04) }
+    .eyebrow{ font-size:12px; color:var(--muted); text-transform:uppercase; letter-spacing:1px; margin-bottom:8px }
+    h2{ font-size:38px; margin:6px 0 8px; line-height:1.03; color: #07122a }
+    p.lead{ color:#334155; margin:0 0 12px; font-size:15px; }
+    .hero-ctas{ display:flex; gap:10px; margin-top:8px }
+    .play-toggle{ background:transparent; border:1px solid rgba(11,18,32,0.06); padding:9px 12px; border-radius:999px; cursor:pointer; color:#07122a }
+
+    .scroll-cue{ position:absolute; bottom:18px; left:50%; transform:translateX(-50%); z-index:4; text-align:center; color:var(--muted) }
+    .mouse{ width:28px;height:44px;border-radius:20px;border:2px solid rgba(11,18,32,0.08); margin:0 auto; display:flex; align-items:flex-start; justify-content:center; padding-top:6px; background:rgba(255,255,255,0.6) }
+    .wheel{ width:6px; height:6px; background:#111827; border-radius:99px; opacity:0.9; transform-origin:center; animation:wheel 1.4s infinite }
+    @keyframes wheel{ 0%{transform:translateY(0)} 50%{transform:translateY(9px)} 100%{transform:translateY(0)} }
+
+    .page-grid{ display:grid; grid-template-columns:320px 1fr; gap:22px; margin-top:34px; align-items:start; }
+    .catalogue{
+      position:sticky; top:94px; padding:16px; border-radius:12px; background:var(--card); border:1px solid rgba(11,18,32,0.04); box-shadow: 0 6px 18px rgba(11,18,32,0.04)
+    }
+    .catalogue h3{ margin:0 0 8px; font-size:16px; color:#07122a }
+    .cats{ display:flex; flex-direction:column; gap:8px; margin-top:8px }
+    .cat-btn{
+      display:flex; align-items:center; gap:10px; padding:9px 10px; border-radius:10px; cursor:pointer; background:transparent; border:1px solid transparent; font-weight:600; color:#0b1220
+    }
+    .cat-btn.active{ background: linear-gradient(90deg, rgba(124,58,237,0.08), rgba(37,99,235,0.06)); border-color: rgba(37,99,235,0.08) }
+
+    .search{ margin-top:12px; display:flex; gap:8px }
+    .search input{ flex:1; padding:9px; border-radius:10px; border:1px solid rgba(11,18,32,0.06); background: #fbfdff; color:#07122a }
+
+    .sort-filter{ display:flex; gap:8px; margin-top:8px; flex-wrap:wrap }
+    .sort-btn{ padding:6px 12px; border-radius:8px; background:#fff; border:1px solid rgba(11,18,32,0.06); cursor:pointer; font-size:13px; transition:all 120ms }
+    .sort-btn.active{ background:var(--accent); color:white; border-color:var(--accent) }
+    .view-toggle{ display:flex; gap:4px; margin-left:auto }
+    .view-btn{ padding:8px 10px; border-radius:8px; background:#fff; border:1px solid rgba(11,18,32,0.06); cursor:pointer; font-size:14px }
+    .view-btn.active{ background:rgba(37,99,235,0.08); border-color:rgba(37,99,235,0.12) }
+
+    .product-list{ margin-top:12px; display:flex; flex-direction:column; gap:12px; max-height:520px; overflow:auto; padding-right:6px }
+    .product{ display:flex; gap:12px; align-items:center; padding:10px; border-radius:10px; background:#fbfdff; border:1px solid rgba(11,18,32,0.04); cursor:pointer; position:relative; transition: all 180ms }
+    .product:hover{ transform: translateX(3px); border-color: rgba(37,99,235,0.12); background:#fff }
+    .product img{ width:72px; height:52px; object-fit:cover; border-radius:8px; flex-shrink:0 }
+    .meta .title{ font-weight:700; color:#07122a }
+    .meta .muted{ color:var(--muted); margin-top:4px; font-size:13px }
+    .compare-check{ position:absolute; top:8px; right:8px; width:20px; height:20px; border:2px solid rgba(11,18,32,0.12); border-radius:4px; cursor:pointer; background:#fff }
+    .compare-check.active{ background:var(--accent); border-color:var(--accent) }
+    .compare-check.active::after{ content:'✓'; color:white; font-size:12px; position:absolute; top:50%; left:50%; transform:translate(-50%,-50%) }
+    .availability{ display:inline-block; padding:3px 8px; border-radius:6px; font-size:11px; font-weight:600; margin-top:4px }
+    .availability.in-stock{ background:rgba(16,185,129,0.1); color:#059669 }
+    .availability.pre-order{ background:rgba(251,191,36,0.1); color:#d97706 }
+    .availability.custom{ background:rgba(139,92,246,0.1); color:#7c3aed }
+
+    .content-col{ padding:8px 6px 60px }
+    .section{ padding:24px; margin-bottom:18px; border-radius:12px; background:var(--card); border:1px solid rgba(11,18,32,0.03); box-shadow: var(--shadow) }
+    .cards-grid{ display:grid; grid-template-columns: repeat(auto-fill,minmax(260px,1fr)); gap:14px; margin-top:10px }
+    .card{ padding:12px; border-radius:10px; background:#fff; border:1px solid rgba(11,18,32,0.03); display:flex; flex-direction:column; gap:8px }
+    .card img{ width:100%; height:120px; object-fit:cover; border-radius:8px }
+    .card h4{ margin:0; font-size:16px }
+    .card p{ margin:0; color:var(--muted); font-size:14px }
+
+    .reveal{ opacity:0; transform: translateY(18px); transition: all 640ms cubic-bezier(.2,.9,.2,1) }
+    .reveal.in{ opacity:1; transform:none }
+
+    footer{ margin-top:18px; text-align:center; color:var(--muted); padding:10px 0 }
+
+    .modal{ position:fixed; inset:0; display:flex; align-items:center; justify-content:center; background:rgba(2,6,23,0.4); z-index:200; opacity:0; pointer-events:none; transition:all 160ms; overflow-y:auto }
+    .modal.open{ opacity:1; pointer-events:auto }
+    .modal-card{ width:1000px; max-width:95%; border-radius:12px; padding:18px; background:linear-gradient(180deg,#ffffff,#fbfdff); border:1px solid rgba(11,18,32,0.06); margin:20px auto; max-height:90vh; overflow-y:auto }
+    .modal-grid{ display:grid; grid-template-columns: 1fr 360px; gap:18px }
+    .close{ background:transparent; border:1px solid rgba(11,18,32,0.06); padding:8px 10px; border-radius:8px; cursor:pointer }
+    .gallery{ display:grid; grid-template-columns: repeat(3, 1fr); gap:8px; margin-top:10px }
+    .gallery img{ width:100%; height:80px; object-fit:cover; border-radius:6px; cursor:pointer; border:2px solid transparent; transition:all 120ms }
+    .gallery img:hover, .gallery img.active{ border-color:var(--accent) }
+    .specs-table{ width:100%; border-collapse:collapse; margin-top:12px }
+    .specs-table td{ padding:8px 4px; border-bottom:1px solid rgba(11,18,32,0.04); font-size:14px }
+    .specs-table td:first-child{ font-weight:600; color:#07122a }
+    .specs-table td:last-child{ color:var(--muted) }
+    .related-products{ margin-top:16px }
+    .related-grid{ display:grid; grid-template-columns: repeat(2, 1fr); gap:8px; margin-top:8px }
+    .related-item{ padding:8px; border-radius:8px; background:#fff; border:1px solid rgba(11,18,32,0.04); cursor:pointer; transition:all 120ms }
+    .related-item:hover{ border-color:rgba(37,99,235,0.12); transform:translateY(-2px) }
+    .related-item img{ width:100%; height:60px; object-fit:cover; border-radius:6px }
+    .related-item .title{ font-size:13px; font-weight:600; margin-top:6px }
+
+    .compare-bar{ position:fixed; bottom:0; left:0; right:0; background:linear-gradient(180deg,#ffffff,#fbfdff); border-top:1px solid rgba(11,18,32,0.06); padding:12px 18px; z-index:100; transform:translateY(100%); transition:all 240ms; box-shadow:0 -4px 20px rgba(11,18,32,0.08) }
+    .compare-bar.show{ transform:translateY(0) }
+    .compare-bar-inner{ max-width:var(--max-width); margin:0 auto; display:flex; align-items:center; justify-content:space-between; gap:12px }
+    .compare-items{ display:flex; gap:8px; flex:1; overflow-x:auto }
+    .compare-chip{ padding:6px 12px; border-radius:8px; background:#fff; border:1px solid rgba(11,18,32,0.06); display:flex; align-items:center; gap:8px; white-space:nowrap; font-size:14px }
+    .compare-chip .remove{ cursor:pointer; color:var(--muted); font-weight:700 }
+
+    .quote-cart{ position:fixed; top:80px; right:-400px; width:380px; background:var(--card); border:1px solid rgba(11,18,32,0.06); border-radius:12px; padding:16px; box-shadow:var(--shadow); z-index:95; transition:all 280ms; max-height:calc(100vh - 100px); overflow-y:auto }
+    .quote-cart.show{ right:18px }
+    .quote-cart h3{ margin:0 0 12px; font-size:16px }
+    .cart-items{ display:flex; flex-direction:column; gap:8px; max-height:300px; overflow-y:auto; margin-bottom:12px }
+    .cart-item{ display:flex; gap:10px; padding:8px; background:#fbfdff; border-radius:8px; border:1px solid rgba(11,18,32,0.04) }
+    .cart-item img{ width:50px; height:36px; object-fit:cover; border-radius:6px }
+    .cart-item-info{ flex:1; font-size:13px }
+    .cart-item-title{ font-weight:600; color:#07122a }
+    .cart-item-price{ color:var(--muted); font-size:12px }
+    .cart-remove{ cursor:pointer; color:var(--muted); font-size:18px; font-weight:700 }
+    .cart-actions{ display:flex; flex-direction:column; gap:8px }
+
+    .demo-form{ display:none; position:fixed; inset:0; z-index:210; background:rgba(2,6,23,0.4); align-items:center; justify-content:center; opacity:0; transition:all 200ms; overflow-y:auto; padding:20px }
+    .demo-form.open{ display:flex; opacity:1 }
+    .demo-form-card{ width:540px; max-width:100%; background:linear-gradient(180deg,#ffffff,#fbfdff); border-radius:12px; padding:20px; border:1px solid rgba(11,18,32,0.06); box-shadow:var(--shadow); margin:auto; max-height:90vh; overflow-y:auto }
+    .demo-form-card h3{ margin:0 0 4px; font-size:18px; color:#07122a }
+    .demo-form-card p{ margin:0 0 16px; color:var(--muted); font-size:13px }
+    .form-row{ display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:12px }
+    .form-group{ margin-bottom:12px }
+    .form-group label{ display:block; margin-bottom:4px; font-weight:600; color:#07122a; font-size:13px }
+    .form-group input, .form-group select, .form-group textarea{ width:100%; padding:8px 10px; border-radius:8px; border:1px solid rgba(11,18,32,0.08); background:#fbfdff; font-family:inherit; font-size:13px; color:#07122a }
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus{ outline:none; border-color:var(--accent); box-shadow:0 0 0 3px rgba(37,99,235,0.1) }
+    .form-group textarea{ resize:vertical; min-height:60px }
+    .form-actions{ display:flex; gap:8px; margin-top:16px }
+    .form-actions .btn, .form-actions .ghost{ flex:1; padding:8px 12px; font-size:14px }
+
+    @media (max-width:960px){
+      .page-grid{ grid-template-columns: 1fr; }
+      .catalogue{ position:relative; top:auto; margin-bottom:12px; }
+      .hero{ min-height:480px }
+      .modal-grid{ grid-template-columns: 1fr; }
+      .quote-cart{ width:100%; right:-100%; }
+      .quote-cart.show{ right:0; }
+      .form-row{ grid-template-columns: 1fr; gap:12px }
+    }
+    @media (max-width:520px){
+      h2{ font-size:24px }
+      .logo{ width:36px;height:36px }
+      .nav-actions .ghost:first-child, .nav-actions .btn:nth-child(2){ display:none }
+      .demo-form-card{ padding:16px; max-height:95vh }
+      .demo-form{ padding:10px }
+      .form-group{ margin-bottom:10px }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="nav-inner">
+    <div class="brand">
+      <img src="0.png" alt="Mirilax Logo" class="logo-img">
+      <div>
+        <h1>Mirilax Instructional Technologies</h1>
+        <p>Interactive hardware • Software • Installations</p>
+      </div>
+    </div>
+
+    <div class="nav-actions">
+      <button class="btn" id="request-demo-btn">Request Demo</button>
+      <a class="ghost" href="#contact">Contact</a>
+      <button class="btn" id="open-catalog-mobile">Products</button>
+      <button class="ghost" id="quote-cart-toggle">Quote Cart <span class="badge" id="cart-count" style="display:none">0</span></button>
+    </div>
+    <button class="ghost menu-compact">☰</button>
+  </div>
+</header>
+
+<main>
+  <section class="hero" id="hero">
+    <video id="hero-video" src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4" autoplay muted loop playsinline></video>
+    <div class="overlay"></div>
+
+    <div class="decor-left" id="decor-left"></div>
+    <div class="decor-right" id="decor-right"></div>
+
+    <div class="hero-content">
+      <div class="hero-left reveal">
+        <div class="eyebrow">Welcome to Mirilax</div>
+        <h2 class="reveal">Cinematic, scroll-led instructional experiences for modern classrooms</h2>
+        <p class="lead reveal">We supply software, tablets, smart interactive boards, and full network & camera installations tailored for educational institutions.</p>
+
+        <div class="hero-ctas reveal">
+          <button class="btn" onclick="document.getElementById('catalogue-panel').scrollIntoView({behavior:'smooth'})">View Catalogue</button>
+          <button class="btn" id="hero-demo-btn" style="background:transparent; color:var(--accent); border:1px solid var(--accent)">Request Demo</button>
+          <button class="play-toggle" id="toggle-video">Pause</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="page-grid">
+    <aside class="catalogue" id="catalogue-panel" aria-label="Product catalogue">
+      <h3>Product Catalogue</h3>
+      <div class="cats" role="tablist">
+        <button class="cat-btn active" data-cat="all">All Products</button>
+        <button class="cat-btn" data-cat="software">Software Products</button>
+        <button class="cat-btn" data-cat="tablets">Tablets</button>
+        <button class="cat-btn" data-cat="boards">Smart Interactive Boards</button>
+        <button class="cat-btn" data-cat="network">Network & Camera Installations</button>
+      </div>
+
+      <div class="search">
+        <input id="search-input" placeholder="Search products..." aria-label="Search products" />
+        <button id="clear-search" class="ghost" style="padding:9px 12px" title="Clear">✕</button>
+      </div>
+
+      <div class="sort-filter">
+        <select id="sort-select" class="sort-btn" style="cursor:pointer; flex:1">
+          <option value="default">Sort: Default</option>
+          <option value="price-asc">Price: Low to High</option>
+          <option value="price-desc">Price: High to Low</option>
+          <option value="name">Name: A-Z</option>
+        </select>
+        <div class="view-toggle">
+          <button class="view-btn active" data-view="list" title="List view">☰</button>
+          <button class="view-btn" data-view="grid" title="Grid view">⊞</button>
+        </div>
+      </div>
+
+      <div class="product-list" id="product-list" aria-live="polite"></div>
+
+      <div style="margin-top:12px; text-align:center">
+        <button class="ghost" id="compare-toggle" style="width:100%; font-size:13px">
+          Compare Selected <span class="badge" id="compare-count" style="display:none">0</span>
+        </button>
+      </div>
+    </aside>
+
+    <section class="content-col">
+      <div class="section reveal" id="features">
+        <h3>Features & Approach</h3>
+        <p style="color:var(--muted)">We design multi-layered learning experiences — high-impact hero visuals, smooth scroll-led storytelling, and classroom-grade hardware deployments.</p>
+
+        <div class="cards-grid">
+          <div class="card reveal">
+            <img src="https://picsum.photos/seed/academy/800/400" alt="Interactive courseware">
+            <h4>Interactive Courseware</h4>
+            <p>Software that empowers teachers to author lessons, give assessments, and track learners.</p>
+          </div>
+          <div class="card reveal">
+            <img src="https://picsum.photos/seed/tablet/800/400" alt="Tablets">
+            <h4>Rugged Tablets</h4>
+            <p>Classroom-ready tablets with management tools and long battery life for busy schools.</p>
+          </div>
+          <div class="card reveal">
+            <img src="https://picsum.photos/seed/board/800/400" alt="Boards">
+            <h4>Smart Interactive Boards</h4>
+            <p>Multi-touch displays, annotation tools and LMS integrations for active learning.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="section reveal" id="work">
+        <h3>Selected Work</h3>
+        <p style="color:var(--muted)">Case studies showcasing deployments and outcomes.</p>
+
+        <div class="cards-grid">
+          <div class="card reveal">
+            <img src="https://picsum.photos/seed/case1/800/400" alt="">
+            <h4>Citywide Tablet Rollout</h4>
+            <p>Deployed 1,200 managed tablets across 35 schools with training and support.</p>
+          </div>
+          <div class="card reveal">
+            <img src="https://picsum.photos/seed/case2/800/400" alt="">
+            <h4>Board Integration Project</h4>
+            <p>Installed interactive boards and integrated with school's LMS to improve engagement.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="section reveal" id="pricing">
+        <h3>Pricing (Sample)</h3>
+        <p style="color:var(--muted)">We provide site-specific quotes. Example tiers below.</p>
+
+        <div style="display:flex; gap:12px; margin-top:12px; flex-wrap:wrap">
+          <div class="card reveal" style="min-width:200px; flex:1">
+            <h4>Starter</h4>
+            <p class="muted">Basic software license + small hardware pack</p>
+            <div style="margin-top:auto"><strong>$100 / mo</strong></div>
+          </div>
+          <div class="card reveal" style="min-width:200px; flex:1">
+            <h4>Pro</h4>
+            <p class="muted">Advanced analytics & device management</p>
+            <div style="margin-top:auto"><strong>$180 / mo</strong></div>
+          </div>
+          <div class="card reveal" style="min-width:200px; flex:1">
+            <h4>Enterprise</h4>
+            <p class="muted">Full deployment + SLAs</p>
+            <div style="margin-top:auto"><strong>Custom</strong></div>
+          </div>
+        </div>
+      </div>
+
+      <footer id="contact" class="section reveal" style="text-align:left">
+        <h3>Contact & Installation</h3>
+        <p style="color:var(--muted)">Request a demo or site survey. We handle supply, installation and training for educational institutions.</p>
+        <p style="margin-top:12px">Email: <strong>contact@mirilax.org</strong> — Phone: <strong>+263 77 601 7839</strong></p>
+        <button class="btn" onclick="document.getElementById('demo-form').classList.add('open')" style="margin-top:12px">Request Demo</button>
+      </footer>
+    </section>
+  </div>
+</main>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-hidden="true">
+  <div class="modal-card" role="document" aria-labelledby="modal-title">
+    <div style="display:flex; justify-content:space-between; align-items:center; gap:12px">
+      <div>
+        <h3 id="modal-title">Product</h3>
+        <div style="color:var(--muted); font-size:13px" id="modal-cat">Category</div>
+      </div>
+      <div style="display:flex; gap:8px">
+        <button class="ghost" id="add-to-quote">Add to Quote</button>
+        <button class="close" id="modal-close">Close</button>
+      </div>
+    </div>
+
+    <div class="modal-grid" style="margin-top:12px">
+      <div>
+        <img id="modal-img" src="" alt="" style="width:100%; height:320px; object-fit:cover; border-radius:8px" />
+        <div class="gallery" id="modal-gallery"></div>
+        <p id="modal-desc" style="color:var(--muted); margin-top:12px"></p>
+        
+        <div id="modal-availability" style="margin-top:8px"></div>
+        
+        <div class="related-products" id="related-section" style="display:none">
+          <h4 style="margin:0; font-size:15px">Related Products</h4>
+          <div class="related-grid" id="related-grid"></div>
+        </div>
+      </div>
+      <div style="background:#fff; padding:12px; border-radius:8px; border:1px solid rgba(11,18,32,0.03)">
+        <h4 style="margin-top:0">Key Features</h4>
+        <ul id="modal-features" style="color:var(--muted); padding-left:18px; margin-bottom:18px"></ul>
+        
+        <h4 style="margin:0; font-size:15px">Technical Specifications</h4>
+        <table class="specs-table" id="modal-specs"></table>
+        
+        <div style="margin-top:18px">
+          <button class="btn" id="request-quote" style="width:100%">Request Full Quote</button>
+          <button class="ghost" id="download-pdf" style="width:100%; margin-top:8px">Download Datasheet (PDF)</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="compare-modal" role="dialog" aria-modal="true" aria-hidden="true">
+  <div class="modal-card" role="document" style="max-width:1200px">
+    <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; margin-bottom:16px">
+      <h3 style="margin:0">Compare Products</h3>
+      <button class="close" id="compare-modal-close">Close</button>
+    </div>
+    <div id="compare-content" style="overflow-x:auto"></div>
+  </div>
+</div>
+
+<div class="quote-cart" id="quote-cart">
+  <h3>Quote Request Cart</h3>
+  <div class="cart-items" id="cart-items"></div>
+  <div class="cart-actions">
+    <button class="btn" id="submit-quote" style="width:100%">Submit Quote Request</button>
+    <button class="ghost" id="clear-cart" style="width:100%">Clear All</button>
+  </div>
+</div>
+
+<div class="compare-bar" id="compare-bar">
+  <div class="compare-bar-inner">
+    <div style="font-weight:600; color:#07122a">Compare:</div>
+    <div class="compare-items" id="compare-items"></div>
+    <div style="display:flex; gap:8px">
+      <button class="btn" id="compare-now">Compare Now</button>
+      <button class="ghost" id="clear-compare">Clear</button>
+    </div>
+  </div>
+</div>
+
+<!-- Demo Request Form -->
+<div class="demo-form" id="demo-form">
+  <div class="demo-form-card">
+    <h3>Request a Demo</h3>
+    <p>Fill out the form and our team will contact you to schedule a demonstration.</p>
+    
+    <form id="demo-request-form">
+      <div class="form-row">
+        <div class="form-group">
+          <label for="demo-name">Full Name *</label>
+          <input type="text" id="demo-name" name="name" required placeholder="John Doe">
+        </div>
+        
+        <div class="form-group">
+          <label for="demo-email">Email *</label>
+          <input type="email" id="demo-email" name="email" required placeholder="john@school.edu">
+        </div>
+      </div>
+      
+      <div class="form-row">
+        <div class="form-group">
+          <label for="demo-phone">Phone *</label>
+          <input type="tel" id="demo-phone" name="phone" required placeholder="+263 77 000 0000">
+        </div>
+        
+        <div class="form-group">
+          <label for="demo-location">Location/City *</label>
+          <input type="text" id="demo-location" name="location" required placeholder="Harare">
+        </div>
+      </div>
+      
+      <div class="form-row">
+        <div class="form-group">
+          <label for="demo-institution">Institution Name *</label>
+          <input type="text" id="demo-institution" name="institution" required placeholder="ABC High School">
+        </div>
+        
+        <div class="form-group">
+          <label for="demo-role">Your Role *</label>
+          <select id="demo-role" name="role" required>
+            <option value="">Select role</option>
+            <option value="administrator">Administrator</option>
+            <option value="teacher">Teacher</option>
+            <option value="it-manager">IT Manager</option>
+            <option value="principal">Principal/Head</option>
+            <option value="procurement">Procurement</option>
+            <option value="other">Other</option>
+          </select>
+        </div>
+      </div>
+      
+      <div class="form-group">
+        <label for="demo-interest">Products of Interest *</label>
+        <select id="demo-interest" name="interest" required>
+          <option value="">Select category</option>
+          <option value="software">Software Solutions</option>
+          <option value="tablets">Tablets</option>
+          <option value="boards">Smart Interactive Boards</option>
+          <option value="network">Network & Camera Installations</option>
+          <option value="all">All Products</option>
+        </select>
+      </div>
+      
+      <div class="form-group">
+        <label for="demo-message">Additional Notes (Optional)</label>
+        <textarea id="demo-message" name="message" placeholder="Tell us about your requirements..."></textarea>
+      </div>
+      
+      <div class="form-actions">
+        <button type="submit" class="btn">Submit Request</button>
+        <button type="button" class="ghost" id="demo-form-close">Cancel</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script>
+const PRODUCTS = [
+  { id:1, title:"MiriLearn LMS", cat:"software", img:"https://picsum.photos/seed/lms/400/250", price:"License", priceNum:0, short:"Cloud LMS for schools", desc:"Full-featured learning management platform with assessments, grading, assignments, and analytics.", features:["Teacher dashboard","Student progress tracking","Offline sync"], specs:{users:"Up to 500 users",storage:"500GB",support:"24/7"}, images:["https://picsum.photos/seed/lms/400/250","https://picsum.photos/seed/lms2/400/250","https://picsum.photos/seed/lms3/400/250"], related:[2,11], availability:"In Stock"},
+  { id:2, title:"ExamPro", cat:"software", img:"https://picsum.photos/seed/exam/400/250", price:"License", priceNum:0, short:"Secure exam manager", desc:"Proctored exam environment with secure delivery and grading.", features:["Secure mode","Auto-grading","Reports"], specs:{users:"Up to 500",storage:"100GB",support:"Email"}, images:["https://picsum.photos/seed/exam/400/250","https://picsum.photos/seed/exam2/400/250"], related:[1,12], availability:"In Stock"},
+  { id:3, title:"Chikoro Ai", cat:"software", img:"https://picsum.photos/seed/track/400/250", price:"Monthly Purchase", priceNum:0, short:"Online Tutor 24/7", desc:"Leaning the smart way and get smart assessments with our educational tools.", features:["Student Dashboard ","Parent Dashboard","Analytics dashboard"], specs:{users:"Unlimited ",storage:"Unlimited",support:"24/7"}, images:["https://picsum.photos/seed/track/400/250"], related:[1], availability:"In Stock"},
+  { id:11, title:"EduPad 10\"", cat:"tablets", img:"https://picsum.photos/seed/tablet1/400/250", price:"From $", priceNum:220, short:"Classroom tablet", desc:"10-inch rugged tablet with MDM and long battery life.", features:["Rugged shell","Device management","8-10 hr battery"], specs:{screen:"10.1\" IPS",ram:"4GB",storage:"64GB",os:"Android 13"}, images:["https://picsum.photos/seed/tablet1/400/250","https://picsum.photos/seed/tablet1b/400/250","https://picsum.photos/seed/tablet1c/400/250"], related:[12,1], availability:"In Stock"},
+  { id:12, title:"LiteTab 8\"", cat:"tablets", img:"https://picsum.photos/seed/tablet2/400/250", price:"From $", priceNum:140, short:"Affordable student tablet", desc:"8-inch tablet optimized for student use.", features:["Affordable","Parental controls","Preloaded apps"], specs:{screen:"8\" IPS",ram:"3GB",storage:"32GB",os:"Android 12"}, images:["https://picsum.photos/seed/tablet2/400/250","https://picsum.photos/seed/tablet2b/400/250"], related:[11,2], availability:"In Stock"},
+  { id:13, title:"ProTab 12\"", cat:"tablets", img:"https://picsum.photos/seed/tablet3/400/250", price:"From $", priceNum:380, short:"Premium tablet for educators", desc:"12-inch high-performance tablet with stylus support.", features:["Stylus included","8GB RAM","Premium build"], specs:{screen:"12.4\" AMOLED",ram:"8GB",storage:"128GB",os:"Android 14"}, images:["https://picsum.photos/seed/tablet3/400/250"], related:[11], availability:"Pre-order"},
+  { id:21, title:"SmartBoard Pro 65\"", cat:"boards", img:"https://picsum.photos/seed/board1/400/250", price:"From $", priceNum:1800, short:"Interactive touch board", desc:"65\" Ultra HD interactive board with 20-point touch and annotation tools.", features:["4K display","Multi-touch","LMS integration"], specs:{size:"65\"",resolution:"3840x2160",touch:"20-point",connectivity:"HDMI, USB-C, WiFi"}, images:["https://picsum.photos/seed/board1/400/250","https://picsum.photos/seed/board1b/400/250","https://picsum.photos/seed/board1c/400/250"], related:[22,1], availability:"In Stock"},
+  { id:22, title:"Board Lite 55\"", cat:"boards", img:"https://picsum.photos/seed/board2/400/250", price:"From $", priceNum:1200, short:"Cost-effective interactive board", desc:"55\" display for classrooms.", features:["Touch support","Built-in speakers","Android OS"], specs:{size:"55\"",resolution:"1920x1080",touch:"10-point",connectivity:"HDMI, USB"}, images:["https://picsum.photos/seed/board2/400/250","https://picsum.photos/seed/board2b/400/250"], related:[21], availability:"In Stock"},
+  { id:23, title:"UltraBoard 75\"", cat:"boards", img:"https://picsum.photos/seed/board3/400/250", price:"From $", priceNum:3200, short:"Premium large-format board", desc:"75\" flagship interactive display for lecture halls.", features:["8K ready","40-point touch","Built-in PC"], specs:{size:"75\"",resolution:"3840x2160",touch:"40-point",connectivity:"Full suite"}, images:["https://picsum.photos/seed/board3/400/250"], related:[21], availability:"Made to Order"},
+  { id:31, title:"Classroom CCTV Package", cat:"network", img:"https://picsum.photos/seed/cam/400/250", price:"Custom", priceNum:9999, short:"Networked camera package", desc:"Installation of cameras, recording and remote monitoring for classrooms and corridors.", features:["24/7 recording","Remote access","Tamper alerts"], specs:{cameras:"4-16 units",storage:"2-8TB NVR",warranty:"3 years"}, images:["https://picsum.photos/seed/cam/400/250","https://picsum.photos/seed/cam2/400/250"], related:[32], availability:"Custom Quote"},
+  { id:32, title:"Campus Network Setup", cat:"network", img:"https://picsum.photos/seed/network/400/250", price:"Custom", priceNum:9999, short:"Full network installation", desc:"Design and deployment of wired/wireless networks including POE switches and Wi-Fi planning.", features:["Site survey","POE switches","Structured cabling"], specs:{coverage:"Custom",switches:"Enterprise grade",warranty:"5 years"}, images:["https://picsum.photos/seed/network/400/250"], related:[31], availability:"Custom Quote"},
+  { id:33, title:"WiFi 6 Upgrade Kit", cat:"network", img:"https://picsum.photos/seed/wifi/400/250", price:"From $", priceNum:2500, short:"Modern wireless infrastructure", desc:"Upgrade to WiFi 6 with mesh coverage for entire campus.", features:["WiFi 6 standard","Mesh network","Centralized management"], specs:{coverage:"Up to 50,000 sq ft",accessPoints:"10-20 units",speed:"Up to 9.6Gbps"}, images:["https://picsum.photos/seed/wifi/400/250"], related:[32], availability:"In Stock"}
+];
+
+const productListEl = document.getElementById('product-list');
+const searchInput = document.getElementById('search-input');
+const clearSearchBtn = document.getElementById('clear-search');
+const sortSelect = document.getElementById('sort-select');
+let activeCategory = 'all';
+let currentSort = 'default';
+let currentView = 'list';
+let compareList = [];
+let quoteCart = [];
+
+function getAvailabilityClass(avail){
+  if(avail === 'In Stock') return 'in-stock';
+  if(avail === 'Pre-order') return 'pre-order';
+  return 'custom';
+}
+
+function sortProducts(products) {
+  const sorted = [...products];
+  if(currentSort === 'price-asc') {
+    sorted.sort((a,b) => a.priceNum - b.priceNum);
+  } else if(currentSort === 'price-desc') {
+    sorted.sort((a,b) => b.priceNum - a.priceNum);
+  } else if(currentSort === 'name') {
+    sorted.sort((a,b) => a.title.localeCompare(b.title));
+  }
+  return sorted;
+}
+
+function renderProducts(filterText='') {
+  let filtered = PRODUCTS.filter(p=>{
+    if(activeCategory !== 'all' && p.cat !== activeCategory) return false;
+    if(!filterText) return true;
+    const t = filterText.trim().toLowerCase();
+    return p.title.toLowerCase().includes(t) || p.short.toLowerCase().includes(t);
+  });
+
+  filtered = sortProducts(filtered);
+
+  if(currentView === 'grid') {
+    productListEl.style.display = 'grid';
+    productListEl.style.gridTemplateColumns = 'repeat(auto-fill, minmax(140px, 1fr))';
+    productListEl.style.gap = '10px';
+  } else {
+    productListEl.style.display = 'flex';
+    productListEl.style.flexDirection = 'column';
+  }
+
+  productListEl.innerHTML = filtered.map(p=>{
+    const isCompared = compareList.includes(p.id);
+    if(currentView === 'grid') {
+      return `
+        <div class="card" style="cursor:pointer; position:relative" data-id="${p.id}">
+          <div class="compare-check ${isCompared ? 'active' : ''}" data-compare="${p.id}" onclick="event.stopPropagation(); toggleCompare(${p.id})"></div>
+          <img src="${p.img}" alt="${p.title}">
+          <h4 style="font-size:14px; margin:6px 0 4px">${p.title}</h4>
+          <p style="font-size:12px; margin:0">${p.price}</p>
+          <span class="availability ${getAvailabilityClass(p.availability)}">${p.availability}</span>
+        </div>
+      `;
+    } else {
+      return `
+        <div class="product" data-id="${p.id}" role="button" tabindex="0" aria-pressed="false">
+          <div class="compare-check ${isCompared ? 'active' : ''}" data-compare="${p.id}" onclick="event.stopPropagation(); toggleCompare(${p.id})"></div>
+          <img src="${p.img}" alt="${p.title}">
+          <div class="meta" style="flex:1">
+            <div class="title">${p.title}</div>
+            <div class="muted">${p.short} · ${p.price}</div>
+            <span class="availability ${getAvailabilityClass(p.availability)}">${p.availability}</span>
+          </div>
+        </div>
+      `;
+    }
+  }).join('') || '<div style="color:var(--muted); font-size:14px; padding:20px; text-align:center">No products found.</div>';
+
+  document.querySelectorAll('.product, .card[data-id]').forEach(el=>{
+    if(!el.dataset.id) return;
+    el.addEventListener('click', (e)=> {
+      if(!e.target.classList.contains('compare-check')) {
+        openModal(el.dataset.id);
+      }
+    });
+  });
+}
+
+document.querySelectorAll('.cat-btn').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    document.querySelectorAll('.cat-btn').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    activeCategory = btn.dataset.cat;
+    renderProducts(searchInput.value);
+  });
+});
+
+sortSelect.addEventListener('change', ()=>{
+  currentSort = sortSelect.value;
+  renderProducts(searchInput.value);
+});
+
+document.querySelectorAll('.view-btn').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    document.querySelectorAll('.view-btn').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    currentView = btn.dataset.view;
+    renderProducts(searchInput.value);
+  });
+});
+
+clearSearchBtn.addEventListener('click', ()=>{
+  searchInput.value = '';
+  renderProducts();
+});
+
+searchInput.addEventListener('input', ()=> renderProducts(searchInput.value));
+
+renderProducts();
+
+const modal = document.getElementById('modal');
+const modalTitle = document.getElementById('modal-title');
+const modalImg = document.getElementById('modal-img');
+const modalDesc = document.getElementById('modal-desc');
+const modalCat = document.getElementById('modal-cat');
+const modalFeatures = document.getElementById('modal-features');
+const modalSpecs = document.getElementById('modal-specs');
+const modalGallery = document.getElementById('modal-gallery');
+const modalAvailability = document.getElementById('modal-availability');
+const relatedSection = document.getElementById('related-section');
+const relatedGrid = document.getElementById('related-grid');
+const modalClose = document.getElementById('modal-close');
+const requestQuote = document.getElementById('request-quote');
+const addToQuote = document.getElementById('add-to-quote');
+const downloadPdf = document.getElementById('download-pdf');
+let currentProductId = null;
+
+function openModal(id){
+  const p = PRODUCTS.find(x=> String(x.id) === String(id));
+  if(!p) return;
+  currentProductId = p.id;
+  
+  modalTitle.textContent = p.title;
+  modalImg.src = p.images[0];
+  modalDesc.textContent = p.desc;
+  modalCat.textContent = p.cat.charAt(0).toUpperCase() + p.cat.slice(1);
+  modalFeatures.innerHTML = p.features.map(f=>`<li>${f}</li>`).join('');
+  
+  modalSpecs.innerHTML = Object.entries(p.specs).map(([key, val])=>
+    `<tr><td>${key.charAt(0).toUpperCase() + key.slice(1)}</td><td>${val}</td></tr>`
+  ).join('');
+  
+  modalAvailability.innerHTML = `<span class="availability ${getAvailabilityClass(p.availability)}">${p.availability}</span>`;
+  
+  if(p.images && p.images.length > 1) {
+    modalGallery.innerHTML = p.images.map((img, idx)=>
+      `<img src="${img}" alt="${p.title} ${idx+1}" data-img="${img}" class="${idx === 0 ? 'active' : ''}">`
+    ).join('');
+    
+    modalGallery.querySelectorAll('img').forEach(thumb=>{
+      thumb.addEventListener('click', ()=>{
+        modalImg.src = thumb.dataset.img;
+        modalGallery.querySelectorAll('img').forEach(t=>t.classList.remove('active'));
+        thumb.classList.add('active');
+      });
+    });
+  } else {
+    modalGallery.innerHTML = '';
+  }
+  
+  if(p.related && p.related.length > 0) {
+    const relatedProds = p.related.map(rid => PRODUCTS.find(pr => pr.id === rid)).filter(Boolean);
+    if(relatedProds.length > 0) {
+      relatedGrid.innerHTML = relatedProds.map(rp=>`
+        <div class="related-item" data-id="${rp.id}">
+          <img src="${rp.img}" alt="${rp.title}">
+          <div class="title">${rp.title}</div>
+          <div style="color:var(--muted); font-size:12px; margin-top:2px">${rp.price}</div>
+        </div>
+      `).join('');
+      
+      relatedGrid.querySelectorAll('.related-item').forEach(item=>{
+        item.addEventListener('click', ()=>openModal(item.dataset.id));
+      });
+      
+      relatedSection.style.display = 'block';
+    } else {
+      relatedSection.style.display = 'none';
+    }
+  } else {
+    relatedSection.style.display = 'none';
+  }
+  
+  modal.classList.add('open');
+  modal.setAttribute('aria-hidden','false');
+}
+
+function closeModal(){
+  modal.classList.remove('open');
+  modal.setAttribute('aria-hidden','true');
+  currentProductId = null;
+}
+
+modalClose.addEventListener('click', closeModal);
+modal.addEventListener('click', (e)=>{ if(e.target === modal) closeModal(); });
+
+requestQuote.addEventListener('click', ()=> {
+  if(currentProductId) {
+    addToQuoteCart(currentProductId);
+    alert('Product added to quote cart! Click "Quote Cart" to review.');
+  }
+  closeModal();
+});
+
+addToQuote.addEventListener('click', ()=> {
+  if(currentProductId) {
+    addToQuoteCart(currentProductId);
+    alert('Added to quote cart!');
+  }
+});
+
+downloadPdf.addEventListener('click', ()=>{
+  alert('PDF datasheet download would start here. (Demo mode)');
+});
+
+const compareBar = document.getElementById('compare-bar');
+const compareItems = document.getElementById('compare-items');
+const compareCount = document.getElementById('compare-count');
+const compareToggle = document.getElementById('compare-toggle');
+const compareNow = document.getElementById('compare-now');
+const clearCompare = document.getElementById('clear-compare');
+const compareModal = document.getElementById('compare-modal');
+const compareModalClose = document.getElementById('compare-modal-close');
+const compareContent = document.getElementById('compare-content');
+
+function toggleCompare(id) {
+  const idx = compareList.indexOf(id);
+  if(idx > -1) {
+    compareList.splice(idx, 1);
+  } else {
+    if(compareList.length >= 4) {
+      alert('You can compare up to 4 products at once.');
+      return;
+    }
+    compareList.push(id);
+  }
+  updateCompareUI();
+  renderProducts(searchInput.value);
+}
+
+function updateCompareUI() {
+  if(compareList.length > 0) {
+    compareBar.classList.add('show');
+    compareCount.style.display = 'inline-flex';
+    compareCount.textContent = compareList.length;
+    
+    compareItems.innerHTML = compareList.map(id=>{
+      const p = PRODUCTS.find(x=>x.id === id);
+      return p ? `<div class="compare-chip">${p.title} <span class="remove" onclick="toggleCompare(${id})">✕</span></div>` : '';
+    }).join('');
+  } else {
+    compareBar.classList.remove('show');
+    compareCount.style.display = 'none';
+  }
+}
+
+compareToggle.addEventListener('click', ()=>{
+  if(compareList.length > 0) {
+    showCompareModal();
+  }
+});
+
+compareNow.addEventListener('click', ()=>{
+  if(compareList.length > 1) {
+    showCompareModal();
+  } else {
+    alert('Please select at least 2 products to compare.');
+  }
+});
+
+clearCompare.addEventListener('click', ()=>{
+  compareList = [];
+  updateCompareUI();
+  renderProducts(searchInput.value);
+});
+
+function showCompareModal() {
+  if(compareList.length < 2) {
+    alert('Please select at least 2 products to compare.');
+    return;
+  }
+  
+  const products = compareList.map(id => PRODUCTS.find(p=>p.id === id)).filter(Boolean);
+  
+  let html = '<table style="width:100%; border-collapse:collapse">';
+  html += '<thead><tr><th style="text-align:left; padding:12px; border-bottom:2px solid rgba(11,18,32,0.08)">Feature</th>';
+  products.forEach(p=>{
+    html += `<th style="text-align:left; padding:12px; border-bottom:2px solid rgba(11,18,32,0.08)">${p.title}</th>`;
+  });
+  html += '</tr></thead><tbody>';
+  
+  html += '<tr><td style="padding:10px; border-bottom:1px solid rgba(11,18,32,0.04); font-weight:600">Price</td>';
+  products.forEach(p=>{
+    html += `<td style="padding:10px; border-bottom:1px solid rgba(11,18,32,0.04)">${p.price}</td>`;
+  });
+  html += '</tr>';
+  
+  html += '<tr><td style="padding:10px; border-bottom:1px solid rgba(11,18,32,0.04); font-weight:600">Availability</td>';
+  products.forEach(p=>{
+    html += `<td style="padding:10px; border-bottom:1px solid rgba(11,18,32,0.04)"><span class="availability ${getAvailabilityClass(p.availability)}">${p.availability}</span></td>`;
+  });
+  html += '</tr>';
+  
+  html += '<tr><td style="padding:10px; border-bottom:1px solid rgba(11,18,32,0.04); font-weight:600">Product</td>';
+  products.forEach(p=>{
+    html += `<td style="padding:10px; border-bottom:1px solid rgba(11,18,32,0.04)"><img src="${p.img}" style="width:100%; max-width:180px; height:100px; object-fit:cover; border-radius:6px"></td>`;
+  });
+  html += '</tr>';
+  
+  const allSpecKeys = new Set();
+  products.forEach(p=> Object.keys(p.specs).forEach(k=>allSpecKeys.add(k)));
+  
+  allSpecKeys.forEach(key=>{
+    html += `<tr><td style="padding:10px; border-bottom:1px solid rgba(11,18,32,0.04); font-weight:600">${key.charAt(0).toUpperCase() + key.slice(1)}</td>`;
+    products.forEach(p=>{
+      html += `<td style="padding:10px; border-bottom:1px solid rgba(11,18,32,0.04); color:var(--muted)">${p.specs[key] || 'N/A'}</td>`;
+    });
+    html += '</tr>';
+  });
+  
+  html += '</tbody></table>';
+  
+  compareContent.innerHTML = html;
+  compareModal.classList.add('open');
+  compareModal.setAttribute('aria-hidden', 'false');
+}
+
+compareModalClose.addEventListener('click', ()=>{
+  compareModal.classList.remove('open');
+  compareModal.setAttribute('aria-hidden', 'true');
+});
+
+compareModal.addEventListener('click', (e)=>{
+  if(e.target === compareModal) {
+    compareModal.classList.remove('open');
+    compareModal.setAttribute('aria-hidden', 'true');
+  }
+});
+
+const quoteCartEl = document.getElementById('quote-cart');
+const cartItemsEl = document.getElementById('cart-items');
+const cartCountEl = document.getElementById('cart-count');
+const quoteCartToggle = document.getElementById('quote-cart-toggle');
+const submitQuote = document.getElementById('submit-quote');
+const clearCart = document.getElementById('clear-cart');
+
+function addToQuoteCart(id) {
+  if(!quoteCart.includes(id)) {
+    quoteCart.push(id);
+    updateCartUI();
+  }
+}
+
+function removeFromCart(id) {
+  const idx = quoteCart.indexOf(id);
+  if(idx > -1) {
+    quoteCart.splice(idx, 1);
+    updateCartUI();
+  }
+}
+
+function updateCartUI() {
+  if(quoteCart.length > 0) {
+    cartCountEl.style.display = 'inline-flex';
+    cartCountEl.textContent = quoteCart.length;
+    
+    cartItemsEl.innerHTML = quoteCart.map(id=>{
+      const p = PRODUCTS.find(x=>x.id === id);
+      return p ? `
+        <div class="cart-item">
+          <img src="${p.img}" alt="${p.title}">
+          <div class="cart-item-info">
+            <div class="cart-item-title">${p.title}</div>
+            <div class="cart-item-price">${p.price}</div>
+          </div>
+          <span class="cart-remove" onclick="removeFromCart(${id})">✕</span>
+        </div>
+      ` : '';
+    }).join('');
+  } else {
+    cartCountEl.style.display = 'none';
+    cartItemsEl.innerHTML = '<div style="color:var(--muted); font-size:14px; text-align:center; padding:20px">Cart is empty</div>';
+  }
+}
+
+quoteCartToggle.addEventListener('click', ()=>{
+  quoteCartEl.classList.toggle('show');
+});
+
+submitQuote.addEventListener('click', ()=>{
+  if(quoteCart.length === 0) {
+    alert('Your cart is empty. Add products first.');
+    return;
+  }
+  
+  const products = quoteCart.map(id => PRODUCTS.find(p=>p.id === id)).filter(Boolean);
+  const productNames = products.map(p=>p.title).join(', ');
+  
+  alert(`Quote request submitted for:\n\n${productNames}\n\nA Mirilax representative will contact you within 24 hours.`);
+  
+  quoteCart = [];
+  updateCartUI();
+  quoteCartEl.classList.remove('show');
+});
+
+clearCart.addEventListener('click', ()=>{
+  if(confirm('Clear all items from cart?')) {
+    quoteCart = [];
+    updateCartUI();
+  }
+});
+
+document.addEventListener('click', (e)=>{
+  if(!quoteCartEl.contains(e.target) && !quoteCartToggle.contains(e.target)) {
+    quoteCartEl.classList.remove('show');
+  }
+});
+
+updateCartUI();
+
+const heroVideo = document.getElementById('hero-video');
+const toggleVideoBtn = document.getElementById('toggle-video');
+
+toggleVideoBtn.addEventListener('click', ()=>{
+  if(heroVideo.paused){ heroVideo.play(); toggleVideoBtn.textContent = 'Pause' }
+  else{ heroVideo.pause(); toggleVideoBtn.textContent = 'Play' }
+});
+
+const decorLeft = document.getElementById('decor-left');
+const decorRight = document.getElementById('decor-right');
+
+function onScroll(){
+  const s = window.scrollY;
+  decorLeft.style.transform = `translateY(${s * 0.06}px)`;
+  decorRight.style.transform = `translateY(${s * -0.08}px)`;
+  const heroRect = document.querySelector('.hero').getBoundingClientRect();
+  const offset = Math.max(0, -heroRect.top);
+  const scale = 1 + Math.min(0.045, offset / 3000);
+  heroVideo.style.transform = `scale(${scale})`;
+}
+window.addEventListener('scroll', onScroll, { passive:true });
+
+const io = new IntersectionObserver((entries)=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){
+      entry.target.classList.add('in');
+      io.unobserve(entry.target);
+    }
+  });
+},{root:null, threshold: 0.14 });
+
+document.querySelectorAll('.reveal').forEach(el=> io.observe(el));
+
+document.querySelectorAll('.hero .reveal').forEach((el,i)=> el.style.transitionDelay = `${i * 80}ms`);
+
+document.getElementById('open-catalog-mobile').addEventListener('click', ()=> {
+  document.getElementById('catalogue-panel').scrollIntoView({behavior:'smooth'});
+});
+
+document.addEventListener('visibilitychange', ()=>{
+  if(document.hidden){ heroVideo.pause(); toggleVideoBtn.textContent = 'Play' }
+  else { heroVideo.play(); toggleVideoBtn.textContent = 'Pause' }
+});
+
+// Demo form functionality
+const demoForm = document.getElementById('demo-form');
+const demoFormClose = document.getElementById('demo-form-close');
+const requestDemoBtn = document.getElementById('request-demo-btn');
+const heroDemoBtn = document.getElementById('hero-demo-btn');
+const demoRequestForm = document.getElementById('demo-request-form');
+
+function openDemoForm() {
+  demoForm.classList.add('open');
+}
+
+function closeDemoForm() {
+  demoForm.classList.remove('open');
+}
+
+requestDemoBtn.addEventListener('click', openDemoForm);
+heroDemoBtn.addEventListener('click', openDemoForm);
+demoFormClose.addEventListener('click', closeDemoForm);
+
+demoForm.addEventListener('click', (e) => {
+  if(e.target === demoForm) closeDemoForm();
+});
+
+demoRequestForm.addEventListener('submit', (e) => {
+  e.preventDefault();
+  
+  const formData = new FormData(demoRequestForm);
+  const data = {};
+  formData.forEach((value, key) => {
+    data[key] = value;
+  });
+  
+  // Show loading state
+  const submitBtn = demoRequestForm.querySelector('button[type="submit"]');
+  const originalText = submitBtn.textContent;
+  submitBtn.textContent = 'Submitting...';
+  submitBtn.disabled = true;
+  
+  // Send data to PHP backend
+  fetch('submit_demo.php', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify(data)
+  })
+  .then(response => response.json())
+  .then(result => {
+    if (result.success) {
+      alert(`Thank you, ${data.name}!\n\nYour demo request has been submitted successfully.\n\nRequest ID: #${result.request_id}\n\nA Mirilax representative will contact you within 24 hours to schedule your personalized demonstration.\n\nWe'll reach you at: ${data.email}`);
+      
+      demoRequestForm.reset();
+      closeDemoForm();
+    } else {
+      alert(`Error: ${result.message}\n\nPlease try again or contact us directly at contact@mirilax.example`);
+    }
+  })
+  .catch(error => {
+    console.error('Error:', error);
+    alert('Failed to submit request. Please check your internet connection and try again.');
+  })
+  .finally(() => {
+    submitBtn.textContent = originalText;
+    submitBtn.disabled = false;
+  });
+});
+</script>
+</body>
+</html>
